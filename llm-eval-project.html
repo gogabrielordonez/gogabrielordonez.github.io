@@ -6,11 +6,11 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>LLM Evaluation Framework | Gabriel Ordonez</title>
     <meta name="description"
-        content="Case study: LLM benchmarking framework comparing Claude vs GPT-4 with 25% cost optimization">
+        content="Case study: LLM benchmarking framework comparing Claude vs GPT-4 — measured on a golden set, gated in CI">
 
     <!-- Open Graph -->
     <meta property="og:title" content="LLM Evaluation Framework | Gabriel Ordonez" />
-    <meta property="og:description" content="Case study: LLM benchmarking framework comparing Claude vs GPT-4 with 25% cost optimization" />
+    <meta property="og:description" content="Case study: LLM benchmarking framework comparing Claude vs GPT-4 — measured on a golden set, gated in CI" />
     <meta property="og:image" content="https://gabrielordonez.com/og-image.jpg" />
 
     <!-- Fonts -->
@@ -73,8 +73,7 @@
                 </h1>
 
                 <p class="project-subtitle fade-in delay-300">
-                    Comprehensive benchmarking system for comparing Claude vs GPT-4 performance,
-                    with intelligent prompt caching achieving <strong>25% cost reduction</strong>.
+                    Comprehensive benchmarking system for comparing Claude vs GPT-4 performance — measured on a golden set, with DeepEval and Promptfoo gates in CI and latency and cost tracked in Langfuse.
                 </p>
 
                 <div class="project-meta fade-in delay-300">
@@ -130,7 +129,7 @@
                     <ul class="solution-list">
                         <li>Multi-dimensional benchmarking suite</li>
                         <li>Automated Claude vs GPT-4 comparison</li>
-                        <li>25% cost reduction via prompt optimization</li>
+                        <li>Cost and latency tracked in Langfuse</li>
                         <li>Interactive dashboard for stakeholder reporting</li>
                     </ul>
                 </div>
@@ -207,7 +206,7 @@
                     <div class="arch-arrow"><i class='bx bx-right-arrow-alt'></i></div>
                     <div class="arch-node output">
                         <i class='bx bx-dollar-circle'></i>
-                        <span>25% Savings</span>
+                        <span>Cost tracked</span>
                     </div>
                 </div>
             </div>
@@ -341,71 +340,40 @@
         </div>
     </section>
 
-    <!-- Performance Metrics -->
+    <!-- Evaluation Results -->
     <section class="project-section">
         <div class="container">
-            <h2 class="section-title fade-in">Cost <span class="text-gradient">Optimization Results</span></h2>
+            <h2 class="section-title fade-in">Evaluation <span class="text-gradient">Results</span></h2>
 
-            <div class="metrics-container fade-in delay-100">
-                <div class="metric-card glass-card">
-                    <div class="metric-value">
-                        <span class="metric-number">25%</span>
-                        <span class="metric-label">Cost Reduction</span>
-                    </div>
-                    <p>Combined savings from caching and prompt compression techniques</p>
+            <div class="features-grid">
+                <div class="feature-item glass-card fade-in">
+                    <i class='bx bx-list-check'></i>
+                    <h4>Citation Precision &amp; Coverage</h4>
+                    <p>Does every claim carry a citation, and does the retrieved set cover what the answer needs — measured on a pinned golden set in Bedrock Evaluations.</p>
                 </div>
 
-                <div class="metric-card glass-card">
-                    <div class="metric-value">
-                        <span class="metric-number">15-20%</span>
-                        <span class="metric-label">Cache Savings</span>
-                    </div>
-                    <p>Avoided API calls through LRU cache with 1-hour TTL</p>
+                <div class="feature-item glass-card fade-in delay-100">
+                    <i class='bx bx-check-circle'></i>
+                    <h4>Faithfulness</h4>
+                    <p>Does the passage actually support the claim? Verified independently after generation, not assumed from retrieval.</p>
                 </div>
 
-                <div class="metric-card glass-card">
-                    <div class="metric-value">
-                        <span class="metric-number">5-10%</span>
-                        <span class="metric-label">Compression</span>
-                    </div>
-                    <p>Token reduction via verbose phrase elimination</p>
+                <div class="feature-item glass-card fade-in delay-200">
+                    <i class='bx bx-search-alt'></i>
+                    <h4>Answer Relevancy</h4>
+                    <p>Does the answer address the question asked — scored on the golden set alongside precision and faithfulness.</p>
                 </div>
-            </div>
 
-            <!-- Optimization Breakdown -->
-            <div class="performance-comparison fade-in delay-200">
-                <h4>Optimization Technique Breakdown</h4>
-                <div class="comparison-bars">
-                    <div class="bar-item">
-                        <span class="bar-label">Prompt Caching (LRU)</span>
-                        <div class="bar-container">
-                            <div class="bar rag" style="width: 70%;">
-                                <span>15-20%</span>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="bar-item">
-                        <span class="bar-label">Verbose Compression</span>
-                        <div class="bar-container">
-                            <div class="bar rag" style="width: 40%;">
-                                <span>5-10%</span>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="bar-item">
-                        <span class="bar-label">Context Window Optimization</span>
-                        <div class="bar-container">
-                            <div class="bar rag" style="width: 25%;">
-                                <span>3-5%</span>
-                            </div>
-                        </div>
-                    </div>
+                <div class="feature-item glass-card fade-in delay-300">
+                    <i class='bx bx-line-chart'></i>
+                    <h4>Gates in CI, Cost in Langfuse</h4>
+                    <p>DeepEval and Promptfoo gates decide what ships; latency and cost tracked in Langfuse. Below the bar, it does not ship.</p>
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- Benchmark Tasks -->
+    
     <section class="project-section section-alt">
         <div class="container">
             <h2 class="section-title fade-in">Benchmark <span class="text-gradient">Suite</span></h2>

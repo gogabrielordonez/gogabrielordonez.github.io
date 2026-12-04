@@ -6,11 +6,11 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Latency is the New Accuracy | Gabriel Ordonez</title>
     <meta name="description"
-        content="Why high-accuracy RAG retrieval means nothing if users leave before the answer loads. Techniques for 40% latency reduction.">
+        content="Why high-accuracy RAG retrieval means nothing if users leave before the answer loads. Techniques for faster, trustworthy retrieval.">
 
     <!-- Open Graph -->
     <meta property="og:title" content="Latency is the New Accuracy | Gabriel Ordonez" />
-    <meta property="og:description" content="Why high-accuracy RAG retrieval means nothing if users leave before the answer loads. Techniques for 40% latency reduction." />
+    <meta property="og:description" content="Why high-accuracy RAG retrieval means nothing if users leave before the answer loads. Techniques for faster, trustworthy retrieval." />
     <meta property="og:image" content="https://gabrielordonez.com/og-image.jpg" />
 
     <!-- Fonts -->
@@ -124,7 +124,7 @@
                 </div>
                 <h3 style="color: #fff; margin-bottom: 0.5rem;">Key Finding</h3>
                 <p style="color: var(--text-secondary); font-size: 1.1rem;">
-                    <strong>60% of RAG latency sits in the retrieval step</strong>, not the LLM generation.
+                    <strong>RAG latency lives mostly in the retrieval step</strong>, not the LLM generation.
                     Optimizing retrieval is where you get the biggest wins.
                 </p>
             </div>
@@ -171,46 +171,22 @@
                 </div>
             </div>
 
-            <!-- Performance Metrics -->
+            <!-- How I Design Citable RAG -->
             <div class="glass-card fade-in delay-300" style="margin-bottom: 2rem;">
-                <h2 style="color: #fff; margin-bottom: 1.5rem;">The "40% Solution"</h2>
+                <h2 style="color: #fff; margin-bottom: 1.5rem;">How I Design Citable RAG</h2>
 
                 <p style="color: var(--text-secondary); line-height: 1.8; margin-bottom: 1.5rem;">
-                    In my benchmarking, moving from naive LangChain chaining to a parallelized retrieval architecture
-                    dropped average query latency from 3.5s to 2.1s.
+                    Speed matters, but a fast answer a lawyer cannot trust is worthless. My design is
+                    retrieve-first: the passages come first, and the answer is built only from them.
                 </p>
 
-                <!-- Metrics Grid -->
-                <div class="metrics-container" style="margin-bottom: 1.5rem;">
-                    <div class="metric-card glass-card">
-                        <div class="metric-value">
-                            <span class="metric-number">3.5s</span>
-                            <span class="metric-label">Before</span>
-                        </div>
-                        <p>Naive sequential retrieval</p>
-                    </div>
-
-                    <div class="metric-card glass-card">
-                        <div class="metric-value">
-                            <span class="metric-number">2.1s</span>
-                            <span class="metric-label">After</span>
-                        </div>
-                        <p>Parallelized hybrid search</p>
-                    </div>
-
-                    <div class="metric-card glass-card">
-                        <div class="metric-value">
-                            <span class="metric-number">40%</span>
-                            <span class="metric-label">Reduction</span>
-                        </div>
-                        <p>Latency improvement</p>
-                    </div>
-                </div>
-
-                <p style="color: var(--text-secondary); line-height: 1.8;">
-                    For a customer service agent handling 50 calls a day, that saves nearly
-                    <strong style="color: var(--accent);">2 hours of waiting time per month</strong>.
-                </p>
+                <ol style="color: var(--text-secondary); line-height: 1.8; padding-left: 1.5rem; margin-bottom: 0;">
+                    <li style="margin-bottom: 0.75rem;"><strong style="color: #fff;">Retrieve first.</strong> Chunks tagged with document, section, jurisdiction, date and version; hybrid search with reranking, recall measured at 5.</li>
+                    <li style="margin-bottom: 0.75rem;"><strong style="color: #fff;">Citation-anchored generation.</strong> No claim without its citation and passage span — the answer carries its evidence.</li>
+                    <li style="margin-bottom: 0.75rem;"><strong style="color: #fff;">Independent verification.</strong> After generation: does the citation exist, and does the passage support the claim?</li>
+                    <li style="margin-bottom: 0.75rem;"><strong style="color: #fff;">Measured on a golden set.</strong> Citation precision and coverage, faithfulness, answer relevancy — in Bedrock Evaluations, DeepEval and Promptfoo gates in CI, latency and cost in Langfuse.</li>
+                    <li><strong style="color: #fff;">Ship gate.</strong> Below the bar, it does not ship — the same DENY-first rule as my MCP governance, and the same contract-first evidence discipline as my Amdocs QE platform: every verdict backed by a live lookup, API call, or Splunk probe.</li>
+                </ol>
             </div>
 
             <!-- Future Section -->
@@ -236,8 +212,8 @@
                 </h3>
                 <ul class="solution-list">
                     <li>Latency, not accuracy, is the primary driver of user abandonment in RAG systems</li>
-                    <li>60% of latency sits in retrieval—optimize there first</li>
-                    <li>Hybrid search (BM25 + semantic) with caching can achieve 40% latency reduction</li>
+                    <li>Retrieval is where the latency lives — optimize there first</li>
+                    <li>Hybrid search (BM25 + semantic) with reranking, then citation-anchored generation</li>
                     <li>Parallelized retrieval is a quick win for most architectures</li>
                     <li>Long-context models are promising but cost-prohibitive for most enterprises</li>
                 </ul>
@@ -282,7 +258,7 @@
                 <a href="../llm-eval-project.html" class="glass-card fade-in delay-200" style="text-decoration: none;">
                     <span class="badge">Project</span>
                     <h4 style="color: #fff; margin: 1rem 0;">LLM Evaluation Framework</h4>
-                    <p style="color: var(--text-secondary);">Benchmarking Claude vs GPT-4 with 25% cost optimization.</p>
+                    <p style="color: var(--text-secondary);">Benchmarking Claude vs GPT-4 on a golden set, gated in CI.</p>
                     <span style="color: var(--primary); font-weight: 500;">View Project <i
                             class='bx bx-right-arrow-alt'></i></span>
                 </a>

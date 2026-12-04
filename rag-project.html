@@ -6,11 +6,11 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>RAG Document Intelligence | Gabriel Ordonez</title>
     <meta name="description"
-        content="Case study: Retrieval-Augmented Generation pipeline using AWS Bedrock and LangChain - 40% latency reduction">
+        content="Case study: Retrieval-Augmented Generation pipeline using AWS Bedrock and LangChain — retrieve-first, citation-anchored, independently verified">
 
     <!-- Open Graph -->
     <meta property="og:title" content="RAG Document Intelligence | Gabriel Ordonez" />
-    <meta property="og:description" content="Case study: Retrieval-Augmented Generation pipeline using AWS Bedrock and LangChain - 40% latency reduction" />
+    <meta property="og:description" content="Case study: Retrieval-Augmented Generation pipeline using AWS Bedrock and LangChain — retrieve-first, citation-anchored, independently verified" />
     <meta property="og:image" content="https://gabrielordonez.com/og-image.jpg" />
 
     <!-- Fonts -->
@@ -73,8 +73,7 @@
                 </h1>
 
                 <p class="project-subtitle fade-in delay-300">
-                    Enterprise-grade Retrieval-Augmented Generation system achieving
-                    <strong>40% reduction</strong> in information retrieval time using AWS Bedrock and LangChain.
+                    Enterprise-grade Retrieval-Augmented Generation system designed for citable answers — retrieve-first, citation-anchored generation, independently verified — using AWS Bedrock and LangChain.
                 </p>
 
                 <div class="project-meta fade-in delay-300">
@@ -113,7 +112,7 @@
                         pages of results. This approach is:
                     </p>
                     <ul class="problem-list">
-                        <li>Time-consuming (~3.5s average per query)</li>
+                        <li>Time-consuming (manual scanning through pages of results)</li>
                         <li>Context-unaware (misses semantic meaning)</li>
                         <li>Frustrating for complex technical documents</li>
                         <li>Inefficient for enterprise knowledge bases</li>
@@ -131,7 +130,7 @@
                     <ul class="solution-list">
                         <li>Semantic search via vector embeddings</li>
                         <li>Context-aware responses from Claude v2</li>
-                        <li>40% faster time-to-insight</li>
+                        <li>Answers with citations, independently verified</li>
                         <li>Scalable enterprise architecture</li>
                     </ul>
                 </div>
@@ -343,63 +342,46 @@
         </div>
     </section>
 
-    <!-- Performance Metrics -->
+    <!-- How I Design Citable RAG -->
     <section class="project-section">
         <div class="container">
-            <h2 class="section-title fade-in">Performance <span class="text-gradient">Results</span></h2>
+            <h2 class="section-title fade-in">How I Design <span class="text-gradient">Citable RAG</span></h2>
 
-            <div class="metrics-container fade-in delay-100">
-                <div class="metric-card glass-card">
-                    <div class="metric-value">
-                        <span class="metric-number">40%</span>
-                        <span class="metric-label">Faster</span>
-                    </div>
-                    <p>Reduction in time-to-insight compared to traditional keyword search</p>
+            <div class="features-grid">
+                <div class="feature-item glass-card fade-in">
+                    <i class='bx bx-search-alt'></i>
+                    <h4>1. Retrieve First</h4>
+                    <p>Chunks tagged with document, section, jurisdiction, date and version; hybrid search with reranking, recall measured at 5.</p>
                 </div>
 
-                <div class="metric-card glass-card">
-                    <div class="metric-value">
-                        <span class="metric-number">3.5s</span>
-                        <span class="metric-label">Baseline</span>
-                    </div>
-                    <p>Average manual search + reading time with keyword-based retrieval</p>
+                <div class="feature-item glass-card fade-in delay-100">
+                    <i class='bx bx-link'></i>
+                    <h4>2. Citation-Anchored Generation</h4>
+                    <p>No claim without its citation and passage span — the answer carries its evidence.</p>
                 </div>
 
-                <div class="metric-card glass-card">
-                    <div class="metric-value">
-                        <span class="metric-number">2.1s</span>
-                        <span class="metric-label">RAG System</span>
-                    </div>
-                    <p>Semantic retrieval + LLM response with direct answers</p>
+                <div class="feature-item glass-card fade-in delay-200">
+                    <i class='bx bx-check-shield'></i>
+                    <h4>3. Independent Verification</h4>
+                    <p>After generation: does the citation exist, and does the passage support the claim?</p>
                 </div>
-            </div>
 
-            <!-- Performance Comparison Bar -->
-            <div class="performance-comparison fade-in delay-200">
-                <h4>Retrieval Time Comparison</h4>
-                <div class="comparison-bars">
-                    <div class="bar-item">
-                        <span class="bar-label">Manual Search</span>
-                        <div class="bar-container">
-                            <div class="bar baseline" style="width: 100%;">
-                                <span>3.5s</span>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="bar-item">
-                        <span class="bar-label">RAG Pipeline</span>
-                        <div class="bar-container">
-                            <div class="bar rag" style="width: 60%;">
-                                <span>2.1s</span>
-                            </div>
-                        </div>
-                    </div>
+                <div class="feature-item glass-card fade-in delay-300">
+                    <i class='bx bx-line-chart'></i>
+                    <h4>4. Measured on a Golden Set</h4>
+                    <p>Citation precision and coverage, faithfulness, answer relevancy — in Bedrock Evaluations, DeepEval and Promptfoo gates in CI, latency and cost in Langfuse.</p>
+                </div>
+
+                <div class="feature-item glass-card fade-in">
+                    <i class='bx bx-block'></i>
+                    <h4>5. Ship Gate</h4>
+                    <p>Below the bar, it does not ship — the same DENY-first rule as my MCP governance. Same contract-first evidence discipline as my Amdocs QE platform: every verdict backed by a live lookup, API call, or Splunk probe.</p>
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- Key Features -->
+    
     <section class="project-section section-alt">
         <div class="container">
             <h2 class="section-title fade-in">Key <span class="text-gradient">Features</span></h2>
